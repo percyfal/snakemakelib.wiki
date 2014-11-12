@@ -1,37 +1,10 @@
-<div id="table-of-contents">
-<h2>Table of Contents</h2>
-<div id="text-table-of-contents">
-<ul>
-<li><a href="#sec-1">1. snakemakelib</a></li>
-<li><a href="#sec-2">2. Comparison with biomake</a></li>
-<li><a href="#sec-3">3. Disclaimer</a></li>
-<li><a href="#sec-4">4. Introduction</a>
-<ul>
-<li><a href="#sec-4-1">4.1. Installation</a></li>
-<li><a href="#sec-4-2">4.2. Requirements</a></li>
-<li><a href="#sec-4-3">4.3. Usage</a></li>
-</ul>
-</li>
-<li><a href="#sec-5">5. Configuration</a>
-<ul>
-<li><a href="#sec-5-1">5.1. The default configuration</a></li>
-<li><a href="#sec-5-2">5.2. Viewing the default configuration</a></li>
-<li><a href="#sec-5-3">5.3. User-defined configuration</a></li>
-<li><a href="#sec-5-4">5.4. Loading configuration from a yaml file</a></li>
-</ul>
-</li>
-</ul>
-</div>
-</div>
-
-
 # snakemakelib<a id="sec-1"></a>
 
-[snakemake](https://bitbucket.org/johanneskoester/snakemake/wiki/Home) library for various applications, with a focus on bioinformatics and next-generation sequencing. 
+[Snakemake](https://bitbucket.org/johanneskoester/snakemake/wiki/Home) library for various applications, with a focus on bioinformatics and next-generation sequencing. 
 
 # Comparison with [biomake](https://github.com/percyfal/biomake)<a id="sec-2"></a>
 
-snakemakelib is basically a port of the rules in [biomake](https://github.com/percyfal/biomake) to [snakemake](https://bitbucket.org/johanneskoester/snakemake/wiki/Home). The design principles are similar in that my aim is to compile a library of rules that can be reused and configured via a simple configuration interface.
+snakemakelib is basically a port of the rules in [biomake](https://github.com/percyfal/biomake) to [Snakemake](https://bitbucket.org/johanneskoester/snakemake/wiki/Home). The design principles are similar in that my aim is to compile a library of rules that can be reused and configured via a simple configuration interface.
 
 # Disclaimer<a id="sec-3"></a>
 
@@ -42,7 +15,7 @@ precious data in the process. You have been warned!
 
 # Introduction<a id="sec-4"></a>
 
-The snakemake rules contain general recipies for commonly used
+The Snakemake rules contain general recipies for commonly used
 applications and bioinformatics programs. The use cases reflect the
 needs I've had and do by no means have a comprehensive coverage.
 Nevertheless, many commands are so commonly used that the recipes may
@@ -56,7 +29,7 @@ Clone the repository <https://github.com/percyfal/snakemakelib> to an appropriat
 
 ## Requirements<a id="sec-4-2"></a>
 
-snakemake version >= 3.1 that supports the global `config` variable.
+Snakemake version >= 3.1 that supports the global `config` variable.
 
 ## Usage<a id="sec-4-3"></a>
 
@@ -76,9 +49,22 @@ aligner `bwa`:
     # Include rules for bwa
     include: "/path/to/snakemake/rules/bio/ngs/align/bwa.rules"
 
-snakemake includes options to view tasks:
+Snakemake includes options to view tasks:
 
     snakemake -l
+
+    conf
+            Print global configuration settings for loaded rules
+    conf_sections
+            Print configuration sections. TODO: insert docstring from each rule file without running an import statement
+    rule_t
+            Print rules sorted by rule file, including input/output information
+    rule_ll
+            Print rules sorted by rule file, including input/output information
+    rule_l
+            Print rules sorted by rule file, excluding input/output information
+    bwa_mem
+            Run bwa mem
 
 The `bwa_mem` rule comes from `bwa.rules`. In addition, the rules file
 `utils.rules` included above defines convenience rules for viewing
@@ -87,6 +73,39 @@ the following:
 
     snakemake rule_ll
 
+    Provided cores: 1
+    Job counts:
+            count   jobs
+            1       rule_ll
+            1
+    rule rule_ll:
+    utils
+    =====
+    conf
+            
+        Print global configuration settings for loaded rules
+    conf_sections
+            
+        Print configuration sections. TODO: insert docstring from each rule file without running an import statement
+    rule_l
+            
+        Print rules sorted by rule file, excluding input/output information
+    rule_ll
+            
+        Print rules sorted by rule file, including input/output information
+    rule_t
+            
+        Print rules sorted by rule file, including input/output information
+    bio.ngs.align.bwa
+    =================
+    bwa_mem
+            
+        Run bwa mem
+            input: {prefix}_R1_001.fastq {prefix}_R2_001.fastq
+            output: {prefix}.bam
+            shell: bwa mem -t {threads} -M GRch38 {prefix}_R1_001.fastq {prefix}_R2_001.fastq | samtools view -Sb - > {prefix}.bam
+    ) done
+
 This rule prints the docstring and the definitions of the `input`,
 `output`, and `shell` parameters. In the example above, we see that
 the output looks like `{prefix}.bam`, where `{prefix}` is a wildcard
@@ -94,6 +113,11 @@ that matches a given pattern in the input. To see what they look like
 in this example, run 
 
     snakemake test.bam
+
+    MissingInputException in line 35 of /path/to/snakemakelib/rules/bio/ngs/align/bwa.rules:
+    Missing input files for rule bwa_mem:
+    test_R2_001.fastq
+    test_R1_001.fastq
 
 As its name implies, Snakemake works like GNU Make in that one seeks
 to build a target output, in this case `test.bam`. Had the files
@@ -168,6 +192,48 @@ parameter above.
 current configuration of included files:
 
     snakemake conf
+
+    Provided cores: 1
+    Job counts:
+            count   jobs
+            1       conf
+            1
+    rule conf:
+    
+    Snakemake global configuration variables
+    ========================================
+     flowcells : []
+     lanes : []
+     samples : []
+     section : 
+    
+    Top-level configuration variables
+    =================================
+    
+    bio.ngs.settings
+    ================
+        annotation : {'transcript_annot_gtf': '', 'annot_label': ''}
+        db : {'dbsnp': '', 'ref': 'GRch38'}
+        fastq_suffix : .fastq
+        flowcell_suffix : XX
+        flowcellruns : []
+        flowcells : []
+        inputdir : .
+        java : {'java_mem': '6g', 'java_tmpdir': '/tmp'}
+        read1_label : _R1_001
+        read2_label : _R2_001
+        sample_prefix : P00
+        samples : []
+        sequence_capture : {'bait_regions': '', 'target_regions': 'test_target_regions'}
+        threads : 8
+    bio.ngs.align.bwa
+    =================
+        cmd : bwa
+        mem : {'options': '-M'}
+        options : -M
+        ref : GRch38
+        threads : 8
+    ) done
 
 The output is section according to *namespace*, i.e. the rules file.
 Furthermore, Snakemake defines its own global configuration variable
