@@ -155,7 +155,7 @@ levels:
 
 The *namespace* is an identifier for the rules file, and should be
 named `path.to.rules`, where `path` and `to` are directory names
-relative to the rules root path. The *section/option* is either a
+relative to the rules root path. The *section/parameter* is either a
 parameter related to the program, or a subprogram which in turn can
 have *parameters* assigned to it. The configuration default in
 `bwa.rules` is
