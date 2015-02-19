@@ -222,7 +222,6 @@ current configuration of included files:
         java : {'java_mem': '6g', 'java_tmpdir': '/tmp'}
         read1_label : _R1_001
         read2_label : _R2_001
-        sample_prefix : P00
         samples : []
         sequence_capture : {'bait_regions': '', 'target_regions': 'test_target_regions'}
         threads : 8
