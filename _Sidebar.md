@@ -3,3 +3,4 @@
 - [Configuration](Configuration.md)
 - [Workflows](Workflows.md)
 - [Troubleshooting](Troubleshooting.md)
+- [Home.md](Home)
