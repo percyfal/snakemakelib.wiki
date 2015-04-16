@@ -24,7 +24,7 @@ the rule parameters can be modified with simple strings.
 
 The backbone configuration object is the class *BaseConfig*, which is
 a modified *dict* class. It does simple type checking and also
-overrides the *__getitem__*, *__setitem__*, and *update* methods,
+overrides the *\_\_getitem\_\_*, *\_\_setitem\_\_*, and *update* methods,
 ensuring that all entries are *BaseConfig* objects. 
 
 An auxiliary function *update_sml_config* populates the backend
