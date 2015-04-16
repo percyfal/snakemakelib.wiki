@@ -15,6 +15,7 @@
 <li><a href="#orgheadline6">3.3. Running the tests</a></li>
 </ul>
 </li>
+<li><a href="#orgheadline8">4. Quickstart</a></li>
 </ul>
 </div>
 </div>
@@ -78,3 +79,9 @@ Issue
 to run a suite of smaller tests. To run a working pipeline, issue
 
     nosetests --attr=slow
+
+# Quickstart<a id="orgheadline8"></a>
+
+Probably the best way to get started is to run a real example. See the
+[repaper](<https://github.com/percyfal/repaper>) repository for
+workflows that should work out of the box.

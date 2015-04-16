@@ -5,9 +5,10 @@
 <li><a href="#orgheadline1">1. Implementation</a></li>
 <li><a href="#orgheadline2">2. The default configuration</a></li>
 <li><a href="#orgheadline3">3. Viewing the default configuration</a></li>
-<li><a href="#orgheadline4">4. User-defined configuration</a></li>
-<li><a href="#orgheadline5">5. Loading configuration from a yaml file</a></li>
-<li><a href="#orgheadline6">6. Environment configuration</a></li>
+<li><a href="#orgheadline4">4. Accessing snakemake config</a></li>
+<li><a href="#orgheadline5">5. User-defined configuration</a></li>
+<li><a href="#orgheadline6">6. Loading configuration from a yaml file</a></li>
+<li><a href="#orgheadline7">7. Environment configuration</a></li>
 </ul>
 </div>
 </div>
@@ -87,17 +88,24 @@ current configuration of included files:
     snakemake conf
 
 The output is section according to *namespace*, i.e. the rules file.
-Furthermore, Snakemake defines its own global configuration variable
-*config* that can be accessed via the command line. At the end of file
+
+# Accessing snakemake config<a id="orgheadline4"></a>
+
+Snakemake defines its own global configuration variable *config* that
+can be accessed via the command line. In
 `rules/bio/ngs/settings.rules`, three Snakemake *config* options have
 been added that are useful in the context of ngs:
 
     # Add configuration variable to snakemake global config object
-    config['lanes'] = []
-    config['samples'] = []
-    config['flowcells'] = []
+    config['samples'] = config.get("samples", [])
+    config['regions'] = config.get("regions", []) 
+    config['runs'] = config.get("runs", [])
 
-# User-defined configuration<a id="orgheadline4"></a>
+For instance, a workflow can be run on a single sample by issuing
+
+    snakemake rule --config samples=["SAMPLE1","SAMPLE2"]
+
+# User-defined configuration<a id="orgheadline5"></a>
 
 A user can modify the configuration by defining a *BaseConfig* object
 and updating the `sml_config` object mentioned in the previous
@@ -140,7 +148,7 @@ would then look as follows:
 Currently, it is necessary to use exactly the same structure as that
 of the default configuration for the relevant sections.
 
-# Loading configuration from a yaml file<a id="orgheadline5"></a>
+# Loading configuration from a yaml file<a id="orgheadline6"></a>
 
 Configuration settings can be loaded from external configuration files
 in `yaml` format. By default, `snakemakelib` will load a file
@@ -151,7 +159,7 @@ smlconf.yaml is present in the Snakefile working directory, it is
 loaded by default. Finally, the user can manually load a file via the
 `load_sml_config` function.
 
-# Environment configuration<a id="orgheadline6"></a>
+# Environment configuration<a id="orgheadline7"></a>
 
 Binary executables that are in the user's PATH environment variable
 should be picked up dy default. For some applications, such as java
