@@ -7,7 +7,7 @@
 <li><a href="#orgheadline3">3. methylseq</a></li>
 <li><a href="#orgheadline4">4. variation</a></li>
 <li><a href="#orgheadline5">5. halo</a></li>
-<li><a href="#orgheadline6">6. BROAD<sub>rnaseq</sub></a></li>
+<li><a href="#orgheadline6">6. BROAD_rnaseq</a></li>
 </ul>
 </div>
 </div>
@@ -16,7 +16,7 @@
 
 Single-cell RNA sequencing workflow. This workflow is based on a setup
 by Åsa Björklund. See
-[repaper/Treutlein<sub>2014</sub>](<https://github.com/percyfal/repaper/tree/master/Treutlein_2014>)
+[repaper/Treutlein_2014](<https://github.com/percyfal/repaper/tree/master/Treutlein_2014>)
 for an example. The rulegraph is shown below.
 
 ![rulegraph](https://raw.githubusercontent.com/percyfal/repaper/master/Treutlein_2014/rulegraph.png)
@@ -37,4 +37,4 @@ Run GATK best practice pipeline for variant calling.
 
 To be reimplemented from biomake.
 
-# BROAD<sub>rnaseq</sub><a id="orgheadline6"></a>
+# BROAD_rnaseq<a id="orgheadline6"></a>

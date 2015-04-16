@@ -24,10 +24,10 @@ the rule parameters can be modified with simple strings.
 
 The backbone configuration object is the class *BaseConfig*, which is
 a modified *dict* class. It does simple type checking and also
-overrides the *\_<sub>getitem</sub>\_\_*, *\_<sub>setitem</sub>\_\_*, and *update* methods,
+overrides the *__getitem__*, *__setitem__*, and *update* methods,
 ensuring that all entries are *BaseConfig* objects. 
 
-An auxiliary function *update<sub>sml</sub><sub>config</sub>* populates the backend
+An auxiliary function *update_sml_config* populates the backend
 configuration whenever a include statement loads a rules file. Another
 feature is that entries can point to regular python functions.
 
@@ -164,8 +164,8 @@ loaded by default. Finally, the user can manually load a file via the
 Binary executables that are in the user's PATH environment variable
 should be picked up dy default. For some applications, such as java
 programs, the search path can be set via an environment variable; for
-instance, this is the case for GATK (environment variable GATK<sub>HOME</sub>)
-and picard (PICARD<sub>HOME</sub>). Finally, explicit paths can be set in the
+instance, this is the case for GATK (environment variable GATK_HOME)
+and picard (PICARD_HOME). Finally, explicit paths can be set in the
 configuration file:
 
     bio.ngs.align.bwa:
