@@ -1,1 +1,5 @@
-[Home.md][Home]
+[Home.md](Home)
+[Usage.md](Example usage)
+[Configuration.md](Configuration)
+[Workflows.md](Workflows)
+[Troubleshooting.md](Troubleshooting)
