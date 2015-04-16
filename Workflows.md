@@ -19,7 +19,7 @@ by Åsa Björklund. See
 [repaper/Treutlein<sub>2014</sub>](<https://github.com/percyfal/repaper/tree/master/Treutlein_2014>)
 for an example. The rulegraph is shown below.
 
-![rulegraph](https://github.com/percyfal/repaper/tree/master/Treutlein_2014/rulegraph.png)
+![rulegraph](https://raw.githubusercontent.com/percyfal/repaper/master/Treutlein_2014/rulegraph.png)
 
 # ATAC-seq<a id="orgheadline2"></a>
 
