@@ -7,6 +7,7 @@
 <li><a href="#orgheadline3">3. Viewing the default configuration</a></li>
 <li><a href="#orgheadline4">4. User-defined configuration</a></li>
 <li><a href="#orgheadline5">5. Loading configuration from a yaml file</a></li>
+<li><a href="#orgheadline6">6. Environment configuration</a></li>
 </ul>
 </div>
 </div>
@@ -20,17 +21,14 @@ the rule parameters can be modified with simple strings.
 
 # Implementation<a id="orgheadline1"></a>
 
-The backbone configuration object is the class *BasicConfig*, which is
-a modified *dict* class. 
+The backbone configuration object is the class *BaseConfig*, which is
+a modified *dict* class. It does simple type checking and also
+overrides the *\_<sub>getitem</sub>\_\_*, *\_<sub>setitem</sub>\_\_*, and *update* methods,
+ensuring that all entries are *BaseConfig* objects. 
 
-It does simple type checking and basically ensures that the user only
-can modify keys that have already been defined. (latter not true)
-
-It overrides the *\_<sub>getitem</sub>\_\_*, *\_<sub>setitem</sub>\_\_*, and *update* methods,
-ensuring that all entries are *BasicConfig* objects. An auxiliary
-function *update<sub>sml</sub><sub>config</sub>* populates the backend configuration
-whenever a include statement loads a rules file. Another feature is
-that entries can point to regular python functions.
+An auxiliary function *update<sub>sml</sub><sub>config</sub>* populates the backend
+configuration whenever a include statement loads a rules file. Another
+feature is that entries can point to regular python functions.
 
 # The default configuration<a id="orgheadline2"></a>
 
@@ -42,6 +40,8 @@ not. In principle, a rule file has two parts:
 1.  default configuration
 2.  rules
 
+The basic configuration structure looks like
+
     namespace
         section/parameter
             parameter
@@ -50,8 +50,10 @@ The *namespace* is an identifier for the rules file, and should be
 named `path.to.rules`, where `path` and `to` are directory names
 relative to the rules root path. The *section/parameter* is either a
 parameter related to the program, or a subprogram which in turn can
-have *parameters* assigned to it. The configuration default in
-`bwa.rules` is
+have *parameters* assigned to it.
+
+As an example, consider the default configuration for
+`snakemakelib.bio.ngs.bwa`:
 
     config_default = { 
         'bio.ngs.align.bwa' : {
@@ -117,17 +119,17 @@ would then look as follows:
     sys.path.append('/path/to/snakemakelib')
     
     # Import config-related stuff
-    from snakemakelib.config import init_sml_config, update_sml_config, BaseConfig
-    my_config = BaseConfig({
-        'bio.ngs.align.bwa' : BaseConfig({
-            'mem' : BaseConfig({
+    from snakemakelib.config import update_sml_config
+    my_config = {
+        'bio.ngs.align.bwa' : {
+            'mem' : {
                 'options' : "-k 10 -w 50",
-            }),
-        })
-    })
+            },
+        },
+    }
     
     # Initialize configuration
-    init_sml_config(my_config)
+    update_sml_config(my_config)
     
     # Include settings and utilities
     include: "/path/to/snakemake/rules/settings.rules"
@@ -139,3 +141,27 @@ Currently, it is necessary to use exactly the same structure as that
 of the default configuration for the relevant sections.
 
 # Loading configuration from a yaml file<a id="orgheadline5"></a>
+
+Configuration settings can be loaded from external configuration files
+in `yaml` format. By default, `snakemakelib` will load a file
+~/.smlconf.yaml if it exists. Typically, here the user would set
+variables that are common to all applications, such as paths to
+reference databases and commonly used executables. Moreover, if a file
+smlconf.yaml is present in the Snakefile working directory, it is
+loaded by default. Finally, the user can manually load a file via the
+`load_sml_config` function.
+
+# Environment configuration<a id="orgheadline6"></a>
+
+Binary executables that are in the user's PATH environment variable
+should be picked up dy default. For some applications, such as java
+programs, the search path can be set via an environment variable; for
+instance, this is the case for GATK (environment variable GATK<sub>HOME</sub>)
+and picard (PICARD<sub>HOME</sub>). Finally, explicit paths can be set in the
+configuration file:
+
+    bio.ngs.align.bwa:
+      cmd: /path/to/bwa
+
+The implementation is slightly inconsistent at present. Check the
+relevant rules file for what parameter to set.
