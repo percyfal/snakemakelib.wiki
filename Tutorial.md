@@ -8,7 +8,8 @@ The tutorial Snakefiles can be found in the `examples` directory.
 
 ## A simple example ##
 
-Here, we include the rules for the aligner `bwa`:
+Let's start by writing a Snakefile that includes the rules for the
+aligner `bwa`.
 
     #-*- snakemake -*-
     # Snakefile example
