@@ -47,10 +47,12 @@ directory. Snakemake includes options to view tasks:
 	bwa_mem
 		Run bwa mem
 
-The `bwa_mem` rule comes from `bwa.rules`. In addition, the rules file
-`utils.rules` included above defines convenience rules for viewing
-more detailed rule information. For instance, the rule `rule_ll` shows
-the following:
+The `bwa_mem` rule comes from `bwa.rules`. Note that also rules for
+samtools are present; these have been included via an include
+statement in `bwa.rules`. In addition, the rules file `utils.rules`
+included above defines convenience rules for viewing more detailed
+rule information. For instance, the rule `rule_ll` shows the
+following:
 
     snakemake rule_ll
 
@@ -112,12 +114,10 @@ the following:
 	1 of 1 steps (100%) done
 
 This rule prints the docstring and the definitions of the `input`,
-`output`, and `shell` parameters. Note that also rules for samtools
-are present; these have been included via an include statement in
-`bwa.rules`. In the example above, we see that the output for rule
-`bwa_mem` looks like `{prefix}.bam`, where `{prefix}` is a wildcard
-that matches a given pattern in the inputs. To see what they look like
-in this example, run
+`output`, and `shell` parameters. In the example above, we see that
+the output for rule `bwa_mem` looks like `{prefix}.bam`, where
+`{prefix}` is a wildcard that matches a given pattern in the inputs.
+To see what they look like in this example, run
 
     snakemake test.bam
 
