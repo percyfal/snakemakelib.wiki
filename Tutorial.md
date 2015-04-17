@@ -43,8 +43,6 @@ directory. Snakemake includes options to view tasks:
 		Extract gene region from bam file
 	samtools_index
 		Run samtools index
-	samtools_bam_bai_index
-		Run samtools index, appending bai to bam
 	bwa_mem
 		Run bwa mem
 
@@ -89,13 +87,6 @@ the following:
 
 	bio.ngs.tools.samtools
 	======================
-	samtools_bam_bai_index
-
-		Run samtools index, appending bai to bam
-		input: {prefix}.bam
-		output: {prefix}.bam.bai
-		shell: samtools  index {prefix}.bam
-
 	samtools_gene_region_from_bam
 
 		Extract gene region from bam file
@@ -120,11 +111,11 @@ the following:
 	1 of 1 steps (100%) done
 
 This rule prints the docstring and the definitions of the `input`,
-`output`, and `shell` parameters. Note that also rules samtools are
-present; these have been included via an include statement in
+`output`, and `shell` parameters. Note that also rules for samtools
+are present; these have been included via an include statement in
 `bwa.rules`. In the example above, we see that the output for rule
 `bwa_mem` looks like `{prefix}.bam`, where `{prefix}` is a wildcard
-that matches a given pattern in the input. To see what they look like
+that matches a given pattern in the inputs. To see what they look like
 in this example, run
 
     snakemake test.bam
@@ -137,8 +128,9 @@ in this example, run
 As its name implies, Snakemake works like GNU Make in that one seeks
 to build a target output, in this case `test.bam`. Had the files
 `test_1.fastq.gz` and `test_2.fastq.gz` been present, the rule
-`bwa_mem` had run the command defined in the `shell` section.
+`bwa_mem` had run the command defined in the `shell` section:
 
+	bwa mem -t {threads}  bwa/ {prefix}_1.fastq.gz {prefix}_2.fastq.gz | samtools view -Sb - > {prefix}.bam
 ## A slightly more complicated example ##
 
 Coming soon; will include information on
