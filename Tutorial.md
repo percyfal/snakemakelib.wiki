@@ -126,7 +126,14 @@ to build a target output, in this case `test.bam`. Had the files
 `test_1.fastq.gz` and `test_2.fastq.gz` been present, the rule
 `bwa_mem` had run the command defined in the `shell` section:
 
-	bwa mem -t {threads}  bwa/ {prefix}_1.fastq.gz {prefix}_2.fastq.gz | samtools view -Sb - > {prefix}.bam
+	bwa mem -t {threads}  bwa/ test_1.fastq.gz test_2.fastq.gz | samtools view -Sb - > test.bam
+
+where `{threads}` will be substituted for the number of threads
+configured for bwa. Note that the index is `bwa/` as no reference has
+yet been configured. We'll see in the next example how these can be
+configured.
+
+
 ## A slightly more complicated example ##
 
 Coming soon; will include information on
