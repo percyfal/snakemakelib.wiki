@@ -26,7 +26,7 @@ Here, we make use of a function `sml_rules_path` which dynamically
 calculates the absolute installation path of the `snakemakelib/rules`
 directory. Snakemake includes options to view tasks:
 
-    snakemake -l
+    $ snakemake -l
 
 	conf
 		Print global configuration settings for loaded rules
@@ -52,7 +52,7 @@ included above defines convenience rules for viewing more detailed
 rule information. For instance, the rule `rule_ll` shows the
 following:
 
-    snakemake rule_ll
+    $ snakemake rule_ll
 
 	Provided cores: 1
 	Job counts:
@@ -114,7 +114,7 @@ the output for rule `bwa_mem` looks like `{prefix}.bam`, where
 `{prefix}` is a wildcard that matches a given pattern in the inputs.
 To see what they look like in this example, run
 
-    snakemake test.bam
+    $ snakemake test.bam
 
     MissingInputException in line 37 of /path/to/snakemakelib/bio/ngs/align/bwa.rules:
     Missing input files for rule bwa_mem:
