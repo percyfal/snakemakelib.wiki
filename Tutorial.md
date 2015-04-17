@@ -32,8 +32,6 @@ directory. Snakemake includes options to view tasks:
 		Print global configuration settings for loaded rules
 	conf_sections
 		Print configuration sections. TODO: insert docstring from each rule file without running an import statement
-	rule_t
-		Print rules sorted by rule file, including input/output information
 	rule_ll
 		Print rules sorted by rule file, including input/output information
 	rule_l
@@ -74,9 +72,6 @@ following:
 
 		Print rules sorted by rule file, excluding input/output information
 	rule_ll
-
-		Print rules sorted by rule file, including input/output information
-	rule_t
 
 		Print rules sorted by rule file, including input/output information
 	bio.ngs.align.bwa
