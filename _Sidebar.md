@@ -1,5 +1,5 @@
 - [Home](Home)
-- [Example usage](Usage)
+- [Tutorial](Tutorial)
 - [Configuration](Configuration)
 - [Workflows](Workflows)
 - [Troubleshooting](Troubleshooting)
