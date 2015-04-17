@@ -131,7 +131,57 @@ to build a target output, in this case `test.bam`. Had the files
 where `{threads}` will be substituted for the number of threads
 configured for bwa. Note that the index is `bwa/` as no reference has
 yet been configured. We'll see in the next example how these can be
-configured.
+configured. For now, we can have a look at what is configured as follows:
+
+	$ snakemake conf
+
+	Snakemake global configuration variables
+	========================================
+	 regions : []
+	 runs : []
+	 samples : []
+	 section : 
+
+	Top-level configuration variables
+	=================================
+
+	bio.ngs.settings
+	================
+		aligner : bwa
+		annotation : {'annot_label': '', 'transcript_annot_gtf': ''}
+		center : 
+		db : {'dbsnp': '', 'ref': '', 'build_config': None, 'build': ''}
+		fastq_suffix : .fastq.gz
+		inputdir : .
+		java : {'java_tmpdir': '/tmp', 'java_mem': '6g'}
+		read1_label : _1
+		read1_suffix : .fastq.gz
+		read2_label : _2
+		read2_suffix : .fastq.gz
+		regions : []
+		rnaseq : {'quantification': ['rsem']}
+		runs : []
+		sample_column_map : {}
+		sample_organization : sample
+		sampleinfo : 
+		sampleorg : sample_organization(raw_run_re={}, run_id_re={}, sample_re={})
+		samples : []
+		sequence_capture : {'bait_regions': '', 'target_regions': ''}
+		threads : 8
+	bio.ngs.align.bwa
+	=================
+		cmd : bwa
+		index : <function index at 0x7fe523d37158>
+		mem : {'options': ''}
+		options : -M
+		threads : 8
+	bio.ngs.tools.samtools
+	======================
+		cmd : samtools
+		index : {'options': ''}
+		options : 
+		ref : 
+		threads : 8
 
 
 ## A slightly more complicated example ##
