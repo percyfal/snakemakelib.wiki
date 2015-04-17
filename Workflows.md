@@ -1,17 +1,3 @@
-<div id="table-of-contents">
-<h2>Table of Contents</h2>
-<div id="text-table-of-contents">
-<ul>
-<li><a href="#orgheadline1">1. scRNAseq</a></li>
-<li><a href="#orgheadline2">2. ATAC-seq</a></li>
-<li><a href="#orgheadline3">3. methylseq</a></li>
-<li><a href="#orgheadline4">4. variation</a></li>
-<li><a href="#orgheadline5">5. halo</a></li>
-<li><a href="#orgheadline6">6. BROAD_rnaseq</a></li>
-</ul>
-</div>
-</div>
-
 # scRNAseq<a id="orgheadline1"></a>
 
 Single-cell RNA sequencing workflow. This workflow is based on a setup

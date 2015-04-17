@@ -1,25 +1,3 @@
-<div id="table-of-contents">
-<h2>Table of Contents</h2>
-<div id="text-table-of-contents">
-<ul>
-<li><a href="#orgheadline2">1. About</a>
-<ul>
-<li><a href="#orgheadline1">1.1. Comparison with biomake</a></li>
-</ul>
-</li>
-<li><a href="#orgheadline3">2. Disclaimer</a></li>
-<li><a href="#orgheadline7">3. Installation</a>
-<ul>
-<li><a href="#orgheadline4">3.1. Requirements</a></li>
-<li><a href="#orgheadline5">3.2. Installation instructions</a></li>
-<li><a href="#orgheadline6">3.3. Running the tests</a></li>
-</ul>
-</li>
-<li><a href="#orgheadline8">4. Quickstart</a></li>
-</ul>
-</div>
-</div>
-
 # About<a id="orgheadline2"></a>
 
 [Snakemake](https://bitbucket.org/johanneskoester/snakemake/wiki/Home) library for various applications, with a focus on

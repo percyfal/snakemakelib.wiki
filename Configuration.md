@@ -1,18 +1,3 @@
-<div id="table-of-contents">
-<h2>Table of Contents</h2>
-<div id="text-table-of-contents">
-<ul>
-<li><a href="#orgheadline1">1. Implementation</a></li>
-<li><a href="#orgheadline2">2. The default configuration</a></li>
-<li><a href="#orgheadline3">3. Viewing the default configuration</a></li>
-<li><a href="#orgheadline4">4. Accessing snakemake config</a></li>
-<li><a href="#orgheadline5">5. User-defined configuration</a></li>
-<li><a href="#orgheadline6">6. Loading configuration from a yaml file</a></li>
-<li><a href="#orgheadline7">7. Environment configuration</a></li>
-</ul>
-</div>
-</div>
-
 The purpose of snakemakelib is to build a library of rules that can be
 reused without actually writing them anew. The motivation is that only
 parameters, e.g. program options, inputs and outputs, of a rule change
