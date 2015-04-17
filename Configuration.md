@@ -5,7 +5,7 @@ from time to time, but the rule execution is identical. Therefore, my
 aim is to provide a very simplistic configuration interface in which
 the rule parameters can be modified with simple strings.
 
-# Implementation<a id="orgheadline1"></a>
+### Implementation<a id="orgheadline1"></a>
 
 The backbone configuration object is the class *BaseConfig*, which is
 a modified *dict* class. It does simple type checking and also
@@ -16,7 +16,7 @@ An auxiliary function *update_sml_config* populates the backend
 configuration whenever a include statement loads a rules file. Another
 feature is that entries can point to regular python functions.
 
-# The default configuration<a id="orgheadline2"></a>
+### The default configuration<a id="orgheadline2"></a>
 
 Each rule file consists of rules and an accompanying *default
 configuration*. The latter ensures that all rules have sensible
@@ -65,7 +65,7 @@ is common to all ngs rules. This implementation makes it possible to
 override settings for specific programs, like for instance the
 `threads` parameter above.
 
-# Viewing the default configuration<a id="orgheadline3"></a>
+### Viewing the default configuration<a id="orgheadline3"></a>
 
 `utils.rules` defines a rule `conf` that can be used to view the
 current configuration of included files:
@@ -74,7 +74,7 @@ current configuration of included files:
 
 The output is section according to *namespace*, i.e. the rules file.
 
-# Accessing snakemake config<a id="orgheadline4"></a>
+### Accessing snakemake config<a id="orgheadline4"></a>
 
 Snakemake defines its own global configuration variable *config* that
 can be accessed via the command line. In
@@ -90,7 +90,7 @@ For instance, a workflow can be run on a single sample by issuing
 
     snakemake rule --config samples=["SAMPLE1","SAMPLE2"]
 
-# User-defined configuration<a id="orgheadline5"></a>
+### User-defined configuration<a id="orgheadline5"></a>
 
 A user can modify the configuration by defining a *BaseConfig* object
 and updating the `sml_config` object mentioned in the previous
@@ -133,7 +133,7 @@ would then look as follows:
 Currently, it is necessary to use exactly the same structure as that
 of the default configuration for the relevant sections.
 
-# Loading configuration from a yaml file<a id="orgheadline6"></a>
+### Loading configuration from a yaml file<a id="orgheadline6"></a>
 
 Configuration settings can be loaded from external configuration files
 in `yaml` format. By default, `snakemakelib` will load a file
@@ -144,7 +144,7 @@ smlconf.yaml is present in the Snakefile working directory, it is
 loaded by default. Finally, the user can manually load a file via the
 `load_sml_config` function.
 
-# Environment configuration<a id="orgheadline7"></a>
+### Environment configuration<a id="orgheadline7"></a>
 
 Binary executables that are in the user's PATH environment variable
 should be picked up dy default. For some applications, such as java
@@ -158,3 +158,38 @@ configuration file:
 
 The implementation is slightly inconsistent at present. Check the
 relevant rules file for what parameter to set.
+
+### Configuring reference data
+
+By default, snakemakelib assumes a directory structure for reference
+data that is based on the directory layout defined in
+[cloudbiolinux](http://cloudbiolinux.org/). Basically, the structure
+looks as follows:
+
+	biodata/genomes/ORGANISM/BUILD/
+		bowtie/
+		bowtie2/
+		bwa/
+		mosaik/
+		rnaseq@
+		seq/
+
+The `seq` subdirectory holds the fasta references, whereas
+application-specific indices (e.g. bowtie) are found in a directory
+with that name. If you specify the location of the reference sequence
+in configuration section `bio.ngs.settings.db.ref`, snakemakelib will
+automatically generate the paths to application-specific indices as
+outlined above. In fact, it will even add directories and indices not
+defined in cloudbiolinux. To my knowledge, star indices are not
+available through cloudbiolinux. Running star will generate indices on
+the fly in a directory `star` located in the parent directory relative
+to the reference file defined in `bio.ngs.settings.db.ref`. In the
+above example, we would have
+
+	biodata/genomes/ORGANISM/BUILD/
+		seq/
+		star/
+	
+In a future version of snakemakelib it will be possible to set the
+`bio.ngs.settings.db.build` variable (e.g. to `hg19`), provided that a
+cloudbiolinux installation is present.
