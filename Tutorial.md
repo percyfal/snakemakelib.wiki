@@ -4,6 +4,8 @@ The intended usage is that the user first creates a Snakefile for use
 with a particular dataset/problem. Thereafter, include statements are
 used to include rules of interest.
 
+The tutorial Snakefiles can be found in the `examples` directory.
+
 ## A simple example ##
 
 Here, we include the rules for the aligner `bwa`:
