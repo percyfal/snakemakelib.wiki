@@ -13,7 +13,7 @@ Implementation of workflow in Buenrostro et al 2013 for ATAC-seq. See
 [repaper/Buenrostro_2013](<https://github.com/percyfal/repaper/tree/master/Buenrostro_2013>)
 for an example. The rulegraph is shown below.
 
-![rulegraph](https://raw.githubusercontent.com/percyfal/repaper/master/Buenrostro_2013/rulegraph.png)
+![rulegraph](https://raw.githubusercontent.com/percyfal/repaper/master/Buenrostro_2013/atacseq_all.png)
 
 # methylseq<a id="orgheadline3"></a>
 
