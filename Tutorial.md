@@ -187,7 +187,7 @@ configured. For now, we can have a look at what is configured as follows:
 ## A slightly more complicated example ##
 
 This example will be partly modelled on how I set up the
-[ATAC-seq protocol](../workflows/bio/ATAC-seq.workflow).
+[ATAC-seq protocol](https://github.com/percyfal/snakemakelib/blob/develop/workflows/bio/ATAC-seq.workflow)
 
 ### Importing relevant libraries ###
 
@@ -362,14 +362,14 @@ fastq file is
 
 Matching this up with the raw run regular expression above, we get
 SM=P001_101, DT=120924, PU1=AC003CCC, and PU2=1. PU stands for
-Platform Unit and is could be 'flowcell-barcode.lane' for Illumina
-data. This information is split above, hence the indexing. When
-snakemakelib writes the PU read group tag, it will concatenate the
-indexed PU tags in successive order with an underscore, so that
-PU=PU1\_PU2 above would be AC003CCC\_1. Hence, as sequencing data is a
-common starting point, given the file organization and regular
-expressions above, snakemakelib will automatically generate names for
-downstream processing.
+Platform Unit and could be 'flowcell-barcode.lane' for Illumina data.
+This information is split above, hence the indexing. When snakemakelib
+writes the PU read group tag, it will concatenate the indexed PU tags
+in successive order with an underscore, so that PU=PU1\_PU2 above
+would be AC003CCC\_1. Hence, as sequencing data is a common starting
+point, given the file organization and regular expressions above,
+snakemakelib will automatically generate names for downstream
+processing.
 
 Why the need for raw run versus run identifiers? Well, it turns out
 that some sequencing centers deliver sequencing data in one format,
